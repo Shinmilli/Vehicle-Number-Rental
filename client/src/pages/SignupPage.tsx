@@ -690,7 +690,7 @@ const SignupPage: React.FC = () => {
 
         <div className="mt-6 text-center">
           <Link
-            to="/login"
+            to={userType === "company" ? "/login?type=company" : "/login"}
             className="text-sm transition"
             style={{ color: COLORS.navy.primary }}
             onMouseEnter={(e) => (e.currentTarget.style.color = COLORS.navy.hover)}

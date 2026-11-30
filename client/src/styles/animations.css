@@ -155,3 +155,49 @@
   animation-delay: 0.4s; 
 }
 
+/* 헤더 브랜드: SH 로고와 상호가 위에서 내려오며 번갈아 보임 */
+@keyframes brand-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  52% {
+    opacity: 0;
+    transform: translateY(120%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(120%);
+  }
+}
+
+.brand-mark {
+  animation: brand-drop 6s ease-in-out infinite;
+}
+
+.brand-name {
+  animation: brand-drop 6s ease-in-out infinite;
+  animation-delay: 3s;
+  animation-fill-mode: backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark {
+    display: none;
+  }
+
+  .brand-name {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+

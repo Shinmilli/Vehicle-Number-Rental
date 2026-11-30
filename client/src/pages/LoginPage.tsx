@@ -22,7 +22,10 @@ const LoginPage: React.FC = () => {
     }
   }, [isAuthenticated, currentUserType, navigate]);
 
-  const [userType, setUserType] = useState<"user" | "company">("user");
+  const typeParam = searchParams.get("type");
+  const [userType, setUserType] = useState<"user" | "company">(
+    typeParam === "company" ? "company" : "user"
+  );
   const [loginIdentifier, setLoginIdentifier] = useState(""); // 전화번호 또는 이메일
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);

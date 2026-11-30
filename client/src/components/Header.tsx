@@ -23,12 +23,22 @@ const Header: React.FC<HeaderProps> = ({ title }) => {
         <div className="flex justify-between items-center">
           <button
             onClick={() => navigate("/")}
-            className="text-2xl font-bold text-gray-900 transition"
-            style={{ '--hover-color': COLORS.navy.primary } as React.CSSProperties}
-            onMouseEnter={(e) => (e.currentTarget.style.color = COLORS.navy.primary)}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#111827')}
+            className="relative flex items-center h-10 overflow-hidden"
+            aria-label="에스에이치물류 홈"
           >
-           에스에이치물류
+            <span
+              className="brand-name text-2xl font-bold whitespace-nowrap"
+              style={{ color: "#193452" }}
+            >
+              에스에이치물류
+            </span>
+            <span className="brand-mark absolute left-0 top-0 flex h-full items-center">
+              <img
+                src={`${process.env.PUBLIC_URL || ""}/images/sh-logo.png`}
+                alt=""
+                className="h-6 w-auto"
+              />
+            </span>
           </button>
           <div className="flex items-center gap-4">
             {!isAuthenticated ? (

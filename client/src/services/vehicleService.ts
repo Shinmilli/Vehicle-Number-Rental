@@ -3,8 +3,13 @@ import { Vehicle, VehicleFormData, VehicleFilter } from "../types/vehicle";
 
 export const vehicleService = {
   // 차량 목록 조회
-  getVehicles: async (filter?: VehicleFilter): Promise<Vehicle[]> => {
-    const response = await api.get("/vehicles", { params: filter });
+  getVehicles: async (
+    filter?: VehicleFilter,
+    options?: { page?: number; limit?: number }
+  ): Promise<Vehicle[]> => {
+    const response = await api.get("/vehicles", {
+      params: { ...filter, ...options },
+    });
     // 서버는 { vehicles: [...], pagination: {...} } 형태로 반환
     return response.data.vehicles || response.data || [];
   },
